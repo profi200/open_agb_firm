@@ -35,6 +35,7 @@
 #include "arm11/drivers/codec.h"
 #include "drivers/lgy_common.h"
 #include "arm11/oaf_video.h"
+#include "arm11/oaf_link.h"
 #include "arm11/drivers/lgy11.h"
 #include "kernel.h"
 #include "kevent.h"
@@ -328,6 +329,9 @@ Result oafInitAndRun(void)
 			res = LGY_prepareGbaMode(g_oafConfig.directBoot, saveType, filePath);
 			if(res == RES_OK)
 			{
+				// The link channel needs core 1 which is otherwise used for color profiles.
+				if(g_oafConfig.linkChannel) g_oafConfig.colorProfile = 0;
+
 				// Initialize video output (frame capture, post processing ect.).
 				g_frameReadyEvent = OAF_videoInit();
 
@@ -337,6 +341,7 @@ Result oafInitAndRun(void)
 				for(unsigned i = 0; i < 10; i++)
 					if(maps[i] != 0) overrides |= 1u<<i;
 				LGY11_selectInput(overrides);
+				if(g_oafConfig.linkChannel) OAF_linkInit(overrides);
 
 				// Sync LgyCap start with LCD VBlank.
 				GFX_waitForVBlank0();
@@ -361,7 +366,8 @@ void oafUpdate(void)
 		if((kHeld & maps[i]) != 0)
 			pressed |= 1u<<i;
 	}
-	LGY11_setInputState(pressed);
+	if(g_oafConfig.linkChannel) OAF_linkSetInputState(pressed);
+	else                        LGY11_setInputState(pressed);
 
 	CODEC_runHeadphoneDetection();
 	updateBacklight();
@@ -371,6 +377,8 @@ void oafUpdate(void)
 
 void oafFinish(void)
 {
+	OAF_linkExit();
+
 	// frameReadyEvent deleted by this function.
 	OAF_videoExit();
 	g_frameReadyEvent = 0;

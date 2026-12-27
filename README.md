@@ -193,6 +193,9 @@ Options for advanced users. No pun intended.
 `string defaultSave` - Save type default when save type is not in `gba_db.bin` and cannot be autodetected. Same options as for `saveType` above except `auto` is not supported.
 * Default: `sram_256k`
 
+`bool linkChannel` - Experimental, for developers only. Lets GBA code talk to the 3DS side through the key registers (see `include/link_proto.h`). Does not add link cable or wireless support to games. Disables `colorProfile`.
+* Default: `false`
+
 ## Patches
 open_agb_firm supports automatically applying IPS and UPS patches. To use a patch, rename the patch file to match the ROM file name (without the extension).
 * If you wanted to apply an IPS patch to `example.gba`, rename the patch file to `example.ips`

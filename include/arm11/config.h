@@ -63,6 +63,7 @@ typedef struct
 	// [advanced]
 	bool saveOverride;
 	u16 defaultSave; // TODO: Should be u8. Investigate if u8 has any downsides.
+	bool linkChannel; // Experimental GBA <-> ARM11 channel.
 } OafConfig;
 
 extern OafConfig g_oafConfig; // Global config in config.c.

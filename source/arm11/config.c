@@ -91,7 +91,8 @@ OafConfig g_oafConfig =
 
 	// [advanced]
 	false, // saveOverride
-	14     // defaultSave
+	14,    // defaultSave
+	false  // linkChannel
 };
 
 
@@ -261,6 +262,8 @@ static int cfgIniCallback(void *user, const char *section, const char *name, con
 	{
 		if(strcmp(name, "saveOverride") == 0)
 			config->saveOverride = (strcmp(value, "false") == 0 ? false : true);
+		if(strcmp(name, "linkChannel") == 0)
+			config->linkChannel = (strcmp(value, "true") == 0 ? true : false);
 		if(strcmp(name, "defaultSave") == 0)
 		{
 			if(strcmp(value, "eeprom_8k") == 0)
